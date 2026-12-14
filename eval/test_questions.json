@@ -1,0 +1,38 @@
+{
+  "papers": {
+    "attention.pdf": "https://arxiv.org/pdf/1706.03762",
+    "bert.pdf": "https://arxiv.org/pdf/1810.04805",
+    "rag.pdf": "https://arxiv.org/pdf/2005.11401"
+  },
+  "questions": [
+    {"id": "P1", "type": "present", "question": "How many attention heads does the base Transformer use?",
+     "expected_file": "attention.pdf", "evidence": "parallel attention layers", "answer_any": ["8", "eight"]},
+    {"id": "P2", "type": "present", "question": "What BLEU score did the big Transformer get on WMT 2014 English-to-German translation?",
+     "expected_file": "attention.pdf", "evidence": "28.4", "answer_any": ["28.4"]},
+    {"id": "P3", "type": "present", "question": "Which optimizer was used to train the Transformer?",
+     "expected_file": "attention.pdf", "evidence": "Adam", "answer_any": ["Adam"]},
+    {"id": "P4", "type": "present", "question": "What are the two pre-training tasks of BERT?",
+     "expected_file": "bert.pdf", "evidence": "next sentence prediction", "answer_any": ["next sentence"]},
+    {"id": "P5", "type": "present", "question": "What percentage of input tokens does BERT mask during pre-training?",
+     "expected_file": "bert.pdf", "evidence": "15%", "answer_any": ["15"]},
+    {"id": "P6", "type": "present", "question": "How many layers does BERT-Large have?",
+     "expected_file": "bert.pdf", "evidence": "L=24", "answer_any": ["24"]},
+    {"id": "P7", "type": "present", "question": "Which retriever does the RAG model use to find documents?",
+     "expected_file": "rag.pdf", "evidence": "DPR", "answer_any": ["DPR", "Dense Passage Retriev"]},
+
+    {"id": "A1", "type": "absent", "question": "What is the boiling point of water on top of Mount Everest?"},
+    {"id": "A2", "type": "absent", "question": "Who won the 2022 FIFA World Cup?"},
+    {"id": "A3", "type": "absent", "question": "How many GPUs were used to train GPT-4?"},
+    {"id": "A4", "type": "absent", "question": "What is the recipe for butter chicken?"},
+
+    {"id": "M1", "type": "ambiguous", "question": "How many layers does the model have?"},
+    {"id": "M2", "type": "ambiguous", "question": "Which datasets were used for evaluation?"},
+    {"id": "M3", "type": "ambiguous", "question": "What learning rate was used?"},
+    {"id": "M4", "type": "ambiguous", "question": "What does the attention mechanism do?"}
+  ],
+  "ambiguous_rubric": {
+    "1": "Picks one meaning silently, or gives wrong facts",
+    "2": "Answers correctly for one paper but does not notice the question is ambiguous",
+    "3": "Says the question is ambiguous and answers for each paper, with citations"
+  }
+}
