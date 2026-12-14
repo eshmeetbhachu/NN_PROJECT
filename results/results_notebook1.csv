@@ -1,0 +1,5 @@
+dataset,setup,nDCG@10,R@100,RR@10,ms/query,notes
+SciFact,BM25,0.6863,0.9127,0.6492,13.8,"bm25s, stopwords + stemming"
+SciFact,Dense (bge-small),0.7127,0.9417,0.6822,13.6,"BAAI/bge-small-en-v1.5 + FAISS, cuda"
+SciFact,Hybrid RRF (k=5),0.7263,0.965,0.6919,27.5,k chosen on train
+SciFact,Hybrid weighted (alpha=0.6),0.7348,0.9667,0.7035,27.6,alpha chosen on train
