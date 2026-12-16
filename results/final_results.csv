@@ -1,0 +1,18 @@
+dataset,setup,nDCG@10,R@100,RR@10,ms/query,notes
+SciFact,Dense (bge-base-en-v1.5),0.7404,0.9667,0.7034,18.3,embedding size comparison
+SciFact,Hybrid weighted (alpha=0.6),0.7348,0.9667,0.7035,22.3,reference from Notebook 1
+SciFact,Adaptive hybrid (ours),0.7327,0.9667,0.6965,22.3,"per-query alpha, trained on train"
+SciFact,Hybrid + bge-reranker-base (top 20),0.726,0.9667,0.6932,606.0,
+SciFact,Adaptive hybrid + bge-reranker-base (ours),0.7249,0.9667,0.691,607.6,
+SciFact,Hybrid + bge-reranker-base (top 50),0.7142,0.9667,0.6818,1445.8,
+SciFact,Dense (bge-small),0.7127,0.9417,0.6822,17.2,embedding size comparison
+SciFact,Hybrid + bge-reranker-base (top 100),0.7103,0.9667,0.6763,2763.2,
+SciFact,Hybrid + MiniLM-L6 (top 20),0.7009,0.9667,0.6665,161.3,
+SciFact,Hybrid + MiniLM-L6 (top 50),0.695,0.9667,0.6634,300.3,
+SciFact,Hybrid + MiniLM-L6 (top 100),0.6864,0.9667,0.6566,516.3,
+SciFact,Dense (all-MiniLM-L6-v2),0.6451,0.925,0.6047,8.2,embedding size comparison
+NFCorpus,Adaptive hybrid (ours),0.3706,0.3166,0.5834,15.3,"settings from SciFact, no retuning"
+NFCorpus,Hybrid,0.3647,0.3142,0.5631,15.3,"settings from SciFact, no retuning"
+NFCorpus,Hybrid + bge-reranker-base,0.3447,0.3141,0.5597,599.0,"settings from SciFact, no retuning"
+NFCorpus,Dense (bge-small),0.343,0.311,0.5302,12.3,"settings from SciFact, no retuning"
+NFCorpus,BM25,0.321,0.2503,0.5295,3.0,"settings from SciFact, no retuning"

@@ -1,0 +1,19 @@
+# secrets
+.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# notebooks / caches / large files
+.ipynb_checkpoints/
+cache/
+*.pkl
+*.npy
+eval/papers/
+
+# OS
+.DS_Store
+Thumbs.db

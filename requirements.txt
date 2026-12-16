@@ -1,0 +1,23 @@
+# Install CPU-only PyTorch FIRST (much smaller than the GPU build):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# then:
+#   pip install -r requirements.txt
+
+# backend
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+pymupdf
+bm25s
+PyStemmer
+faiss-cpu
+sentence-transformers
+numpy
+requests
+
+# frontend
+streamlit
+
+# evaluation
+pandas
