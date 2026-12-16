@@ -158,7 +158,7 @@ Ambiguous questions were scored by hand (1–3 rubric in `eval/test_questions.js
 | Member | Contribution |
 |---|---|
 | Eshmeet Singh Bhachu | Retrieval experiments (Notebook 1), backend: ingestion, retrieval, LLM answering, FastAPI; answer evaluation |
-| `<partner name>` | Reranking + adaptive fusion + domain-shift experiments (Notebook 2), Streamlit frontend, Docker + deployment, README, report |
+| Angad Devgan | Reranking + adaptive fusion + domain-shift experiments (Notebook 2), Streamlit frontend, Docker + deployment, README, report |
 
 ## AI assistance disclosure
 
