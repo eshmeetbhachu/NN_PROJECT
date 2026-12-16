@@ -1,12 +1,3 @@
----
-title: P18 Hybrid Search Research Assistant
-emoji: 🔎
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 7860
-pinned: false
----
 
 # 🔎 Hybrid Search Research Assistant (P18)
 
