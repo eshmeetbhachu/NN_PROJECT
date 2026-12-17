@@ -4,9 +4,9 @@ Upload research-paper PDFs, ask a question, and get an answer that **cites the e
 The core AI work is the **search**: keyword search (BM25), meaning search (dense vectors), their fusion and neural
 reranking, compared against each other on standard benchmarks.
 
-- **Live app:** `<paste the Streamlit app URL here>`
-- **Backend API:** `<paste the Render URL here>` (interactive API docs at `/docs`)
-- **Team:** Eshmeet Singh Bhachu (`<roll no>`), Angad Devgan (`<roll no>`)
+- **Live app:** https://hybridsearchp18.streamlit.app/
+- **Backend API:** https://p18-backend.onrender.com 
+- **Team:** Eshmeet Singh Bhachu (MCO23377), Angad Devgan (MCO23374)
 - **Course:** Neural Networks and Deep Learning Lab: Mini AI Product Development Project
 
 > The app runs on free hosting. If it has not been used for a while, the backend sleeps; the first request then
