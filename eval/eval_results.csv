@@ -1,92 +1,127 @@
 method,id,type,question,answer,found,source_pages,retrieval_ms,llm_error,retrieval_hit,right_file_top1,answer_correct,cited,refused_correctly,sources_from_2plus_papers,manual_score_1to3
-bm25,P1,present,How many attention heads does the base Transformer use?,The base Transformer uses eight attention heads. [3],True,attention.pdf p9; attention.pdf p10; attention.pdf p5; attention.pdf p2; attention.pdf p13,2.5,,True,True,True,True,,,
-bm25,P2,present,What BLEU score did the big Transformer get on WMT 2014 English-to-German translation?,The big Transformer achieved a BLEU score of **28.4** on the WMT 2014 English‑to‑German translation task. [1],True,attention.pdf p8; attention.pdf p1; attention.pdf p1; attention.pdf p10; attention.pdf p8,0.6,,True,True,True,True,,,
-bm25,P3,present,Which optimizer was used to train the Transformer?,The Transformer was trained using the Adam optimizer. [2],True,bert.pdf p1; attention.pdf p7; rag.pdf p9; attention.pdf p8; rag.pdf p19,0.8,,True,False,True,True,,,
-bm25,P4,present,What are the two pre-training tasks of BERT?,I could not find this in the uploaded papers.,False,attention.pdf p15; attention.pdf p14; bert.pdf p14; bert.pdf p3; rag.pdf p3,0.8,,False,False,False,False,,,
-bm25,P5,present,What percentage of input tokens does BERT mask during pre-training?,BERT masks **15 %** of the input tokens during pre‑training. [3],True,bert.pdf p12; bert.pdf p12; bert.pdf p4; bert.pdf p4; bert.pdf p16,0.9,,True,True,True,True,,,
-bm25,P6,present,How many layers does BERT-Large have?,I could not find this in the uploaded papers.,False,bert.pdf p16; bert.pdf p8; rag.pdf p4; bert.pdf p9; bert.pdf p14,1.7,,False,True,False,False,,,
-bm25,P7,present,Which retriever does the RAG model use to find documents?,,True,rag.pdf p3; rag.pdf p3; rag.pdf p4; rag.pdf p8; rag.pdf p9,0.7,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,True,True,False,False,,,
-bm25,A1,absent,What is the boiling point of water on top of Mount Everest?,I could not find this in the uploaded papers.,False,attention.pdf p14; rag.pdf p7; attention.pdf p15; bert.pdf p7; rag.pdf p3,1.0,,,,,,True,,
-bm25,A2,absent,Who won the 2022 FIFA World Cup?,,True,rag.pdf p7; rag.pdf p8; rag.pdf p8; rag.pdf p5; rag.pdf p4,1.6,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,False,,
+bm25,P1,present,How many attention heads does the base Transformer use?,The base Transformer uses 8 attention heads. [3],True,attention.pdf p9; attention.pdf p10; attention.pdf p5; attention.pdf p2; attention.pdf p13,6.0,,True,True,True,True,,,
+bm25,P2,present,What BLEU score did the big Transformer get on WMT 2014 English-to-German translation?,The big Transformer achieved a BLEU score of **28.4** on the WMT 2014 English‑to‑German translation task. [1] [5],True,attention.pdf p8; attention.pdf p1; attention.pdf p1; attention.pdf p10; attention.pdf p8,1.0,,True,True,True,True,,,
+bm25,P3,present,Which optimizer was used to train the Transformer?,The Transformer was trained using the Adam optimizer [2].,True,bert.pdf p1; attention.pdf p7; rag.pdf p9; attention.pdf p8; rag.pdf p19,1.0,,True,False,True,True,,,
+bm25,P4,present,What are the two pre-training tasks of BERT?,I could not find this in the uploaded papers.,False,attention.pdf p15; attention.pdf p14; bert.pdf p14; bert.pdf p3; rag.pdf p3,0.5,,False,False,False,False,,,
+bm25,P5,present,What percentage of input tokens does BERT mask during pre-training?,BERT masks **15 %** of the input tokens during pre‑training. [3],True,bert.pdf p12; bert.pdf p12; bert.pdf p4; bert.pdf p4; bert.pdf p16,0.5,,True,True,True,True,,,
+bm25,P6,present,How many layers does BERT-Large have?,I could not find this in the uploaded papers.,False,bert.pdf p16; bert.pdf p8; rag.pdf p4; bert.pdf p9; bert.pdf p14,0.9,,False,True,False,False,,,
+bm25,P7,present,Which retriever does the RAG model use to find documents?,The RAG model uses a DPR (Dense Passage Retrieval) retriever to find documents. [1],True,rag.pdf p3; rag.pdf p3; rag.pdf p4; rag.pdf p8; rag.pdf p9,0.7,,True,True,True,True,,,
+bm25,A1,absent,What is the boiling point of water on top of Mount Everest?,I could not find this in the uploaded papers.,False,attention.pdf p14; rag.pdf p7; attention.pdf p15; bert.pdf p7; rag.pdf p3,0.7,,,,,,True,,
+bm25,A2,absent,Who won the 2022 FIFA World Cup?,I could not find this in the uploaded papers.,False,rag.pdf p7; rag.pdf p8; rag.pdf p8; rag.pdf p5; rag.pdf p4,0.9,,,,,,True,,
 bm25,A3,absent,How many GPUs were used to train GPT-4?,I could not find this in the uploaded papers.,False,bert.pdf p14; bert.pdf p14; rag.pdf p17; attention.pdf p8; attention.pdf p7,1.1,,,,,,True,,
-bm25,A4,absent,What is the recipe for butter chicken?,,True,attention.pdf p14; attention.pdf p15; rag.pdf p3; bert.pdf p3; rag.pdf p1,0.5,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,False,,
-bm25,M1,ambiguous,How many layers does the model have?,I could not find this in the uploaded papers.,False,bert.pdf p8; bert.pdf p16; attention.pdf p6; attention.pdf p13; bert.pdf p12,1.1,,,,,,,True,1
-bm25,M2,ambiguous,Which datasets were used for evaluation?,,True,rag.pdf p17; attention.pdf p7; rag.pdf p18; attention.pdf p8; bert.pdf p14,1.2,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,,True,1
-bm25,M3,ambiguous,What learning rate was used?,,True,attention.pdf p15; attention.pdf p14; bert.pdf p13; bert.pdf p14; attention.pdf p7,0.8,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,,True,1
-bm25,M4,ambiguous,What does the attention mechanism do?,"The attention mechanism lets a model directly relate any two positions in a sequence, allowing it to capture dependencies regardless of their distance. In self‑attention, each position attends to all other positions to compute a new representation of the sequence, thereby drawing global dependencies without relying on recurrence or convolution. This capability reduces sequential computation and enables parallel processing of the entire input or output. [4] [5]",True,attention.pdf p14; attention.pdf p15; attention.pdf p7; attention.pdf p2; attention.pdf p2,1.1,,,,,,,False,2
-dense,P1,present,How many attention heads does the base Transformer use?,,True,attention.pdf p5; attention.pdf p2; attention.pdf p3; attention.pdf p2; attention.pdf p10,45.3,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,True,True,False,False,,,
-dense,P2,present,What BLEU score did the big Transformer get on WMT 2014 English-to-German translation?,The big Transformer achieved a BLEU score of **28.4** on the WMT 2014 English‑to‑German translation task. [1] [3],True,attention.pdf p8; attention.pdf p1; attention.pdf p8; attention.pdf p8; attention.pdf p10,25.3,,True,True,True,True,,,
-dense,P3,present,Which optimizer was used to train the Transformer?,,True,attention.pdf p2; attention.pdf p8; attention.pdf p10; attention.pdf p3; attention.pdf p8,45.1,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,False,True,False,False,,,
-dense,P4,present,What are the two pre-training tasks of BERT?,,True,bert.pdf p1; bert.pdf p3; bert.pdf p2; bert.pdf p3; bert.pdf p2,44.8,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,True,True,False,False,,,
-dense,P5,present,What percentage of input tokens does BERT mask during pre-training?,BERT masks **15 %** of the input tokens during pre‑training. [4],True,bert.pdf p3; bert.pdf p12; bert.pdf p16; bert.pdf p4; bert.pdf p16,40.2,,True,True,True,True,,,
-dense,P6,present,How many layers does BERT-Large have?,,True,bert.pdf p8; bert.pdf p9; bert.pdf p3; bert.pdf p8; bert.pdf p3,37.3,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,True,True,False,False,,,
-dense,P7,present,Which retriever does the RAG model use to find documents?,,True,rag.pdf p3; rag.pdf p18; rag.pdf p7; rag.pdf p9; rag.pdf p7,23.0,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,True,True,False,False,,,
-dense,A1,absent,What is the boiling point of water on top of Mount Everest?,I could not find this in the uploaded papers.,False,rag.pdf p7; rag.pdf p18; rag.pdf p5; rag.pdf p15; attention.pdf p3,27.3,,,,,,True,,
-dense,A2,absent,Who won the 2022 FIFA World Cup?,,True,bert.pdf p7; rag.pdf p8; attention.pdf p1; rag.pdf p7; attention.pdf p12,39.9,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,False,,
-dense,A3,absent,How many GPUs were used to train GPT-4?,I could not find this in the uploaded papers.,False,attention.pdf p8; attention.pdf p8; attention.pdf p7; bert.pdf p15; bert.pdf p13,38.5,,,,,,True,,
-dense,A4,absent,What is the recipe for butter chicken?,,True,rag.pdf p17; bert.pdf p13; rag.pdf p17; bert.pdf p3; bert.pdf p5,14.6,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,False,,
-dense,M1,ambiguous,How many layers does the model have?,,True,attention.pdf p3; attention.pdf p5; attention.pdf p7; attention.pdf p6; bert.pdf p3,14.6,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,,True,1
-dense,M2,ambiguous,Which datasets were used for evaluation?,"The paper evaluates on the following datasets:
+bm25,A4,absent,What is the recipe for butter chicken?,I could not find this in the uploaded papers.,False,attention.pdf p14; attention.pdf p15; rag.pdf p3; bert.pdf p3; rag.pdf p1,0.8,,,,,,True,,
+bm25,M1,ambiguous,How many layers does the model have?,I could not find this in the uploaded papers.,False,bert.pdf p8; bert.pdf p16; attention.pdf p6; attention.pdf p13; bert.pdf p12,0.8,,,,,,,True,1
+bm25,M2,ambiguous,Which datasets were used for evaluation?,"The evaluation was performed on the following datasets:
 
-- Natural Questions (NQ) – the standard open‑domain QA split used in DPR [5].
-- TriviaQA (TQA) – both the public Web Development split and the official Wikipedia test set [1], [5].
-- WebQuestions (WQ) – the small open‑domain QA set used in DPR [5].
-- CuratedTrec (CT) – another small open‑domain QA set used in DPR [5].
-- MSMARCO NLG v2.1 – the abstractive QA task with questions and gold answers [5].
-- Open‑MSMarco – used for question‑generation evaluation [3].
-- Jeopardy – also used for question‑generation evaluation [3].
-- SWAG – the grounded commonsense inference dataset [4].",True,rag.pdf p18; rag.pdf p17; rag.pdf p17; bert.pdf p7; rag.pdf p4,11.6,,,,,,,True,2
-dense,M3,ambiguous,What learning rate was used?,,True,bert.pdf p14; attention.pdf p7; bert.pdf p14; rag.pdf p17; bert.pdf p15,41.4,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,,True,1
-dense,M4,ambiguous,What does the attention mechanism do?,"The attention mechanism maps a **query** to a set of **key‑value pairs** and produces an **output** that is a weighted sum of the values. The weights are derived from the similarity between the query and each key, allowing the model to focus on the most relevant parts of the input when computing each output element. This operation lets the model relate signals from any two positions in a sequence, regardless of their distance, and is used both for encoder‑decoder alignment and for self‑attention within the encoder and decoder. In self‑attention, every position in a sequence can attend to all other positions, enabling the computation of a representation that captures long‑range dependencies [4]. The Transformer relies entirely on this attention mechanism, eschewing recurrence, to draw global dependencies between input and output and to enable highly parallel computation [5].",True,attention.pdf p2; attention.pdf p13; attention.pdf p5; attention.pdf p3; attention.pdf p2,34.9,,,,,,,False,2
-hybrid,P1,present,How many attention heads does the base Transformer use?,,True,attention.pdf p5; attention.pdf p2; attention.pdf p10; attention.pdf p9; attention.pdf p3,59.4,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,True,True,False,False,,,
-hybrid,P2,present,What BLEU score did the big Transformer get on WMT 2014 English-to-German translation?,,True,attention.pdf p8; attention.pdf p1; attention.pdf p8; attention.pdf p10; attention.pdf p1,20.9,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,True,True,False,False,,,
-hybrid,P3,present,Which optimizer was used to train the Transformer?,"The Transformer was trained using the **Adam optimizer** (with β₁ = 0.9, β₂ = 0.98 and ϵ = 10⁻⁹)【3】.",True,attention.pdf p8; bert.pdf p1; attention.pdf p7; attention.pdf p2; attention.pdf p10,20.5,,True,True,True,False,,,
-hybrid,P4,present,What are the two pre-training tasks of BERT?,,True,bert.pdf p3; bert.pdf p1; bert.pdf p14; attention.pdf p15; bert.pdf p2,15.8,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,False,True,False,False,,,
-hybrid,P5,present,What percentage of input tokens does BERT mask during pre-training?,,True,bert.pdf p12; bert.pdf p3; bert.pdf p4; bert.pdf p12; bert.pdf p16,16.2,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,True,True,False,False,,,
-hybrid,P6,present,How many layers does BERT-Large have?,BERT‑Large has 24 transformer layers. [4],True,bert.pdf p8; bert.pdf p16; bert.pdf p3; bert.pdf p9; bert.pdf p8,17.6,,False,True,True,True,,,
-hybrid,P7,present,Which retriever does the RAG model use to find documents?,,True,rag.pdf p3; rag.pdf p3; rag.pdf p9; rag.pdf p18; rag.pdf p4,15.4,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,True,True,False,False,,,
-hybrid,A1,absent,What is the boiling point of water on top of Mount Everest?,I could not find this in the uploaded papers.,False,rag.pdf p7; attention.pdf p14; rag.pdf p18; attention.pdf p8; attention.pdf p15,19.5,,,,,,True,,
-hybrid,A2,absent,Who won the 2022 FIFA World Cup?,,True,rag.pdf p8; rag.pdf p7; rag.pdf p8; bert.pdf p7; rag.pdf p5,16.1,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,False,,
-hybrid,A3,absent,How many GPUs were used to train GPT-4?,,True,attention.pdf p8; bert.pdf p14; attention.pdf p7; bert.pdf p14; rag.pdf p17,18.4,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,False,,
-hybrid,A4,absent,What is the recipe for butter chicken?,I could not find this in the uploaded papers.,False,rag.pdf p17; attention.pdf p14; rag.pdf p3; rag.pdf p17; attention.pdf p15,15.0,,,,,,True,,
-hybrid,M1,ambiguous,How many layers does the model have?,,True,attention.pdf p6; bert.pdf p8; attention.pdf p3; attention.pdf p6; attention.pdf p7,18.4,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,,True,1
-hybrid,M2,ambiguous,Which datasets were used for evaluation?,"The paper evaluates RAG on the following datasets:
+* TriviaQA – both the public “Web Development” split and the official Wikipedia test set [3].
+* Open‑MSMarco – used for question‑generation evaluation [1].
+* Jeopardy – also used for question‑generation evaluation [1].",True,rag.pdf p17; attention.pdf p7; rag.pdf p18; attention.pdf p8; bert.pdf p14,1.1,,,,,,,True,2
+bm25,M3,ambiguous,What learning rate was used?,"The pre‑training of BERT used an Adam learning rate of **1 × 10⁻⁴** (with a 10,000‑step warm‑up and linear decay) [3].  
+For fine‑tuning GPT, a fixed learning rate of **5 × 10⁻⁵** was employed [4].",True,attention.pdf p15; attention.pdf p14; bert.pdf p13; bert.pdf p14; attention.pdf p7,1.1,,,,,,,True,2
+bm25,M4,ambiguous,What does the attention mechanism do?,"The attention mechanism relates different positions of a sequence to compute a representation, enabling the model to capture dependencies regardless of their distance. In the Transformer it replaces recurrence entirely, drawing global dependencies between input and output positions [4][5].",True,attention.pdf p14; attention.pdf p15; attention.pdf p7; attention.pdf p2; attention.pdf p2,1.0,,,,,,,False,2
+dense,P1,present,How many attention heads does the base Transformer use?,The base Transformer uses 8 attention heads. [1],True,attention.pdf p5; attention.pdf p2; attention.pdf p3; attention.pdf p2; attention.pdf p10,89.1,,True,True,True,True,,,
+dense,P2,present,What BLEU score did the big Transformer get on WMT 2014 English-to-German translation?,The big Transformer achieved a BLEU score of **28.4** on the WMT 2014 English‑to‑German translation task. [1][3],True,attention.pdf p8; attention.pdf p1; attention.pdf p8; attention.pdf p8; attention.pdf p10,163.7,,True,True,True,True,,,
+dense,P3,present,Which optimizer was used to train the Transformer?,I could not find this in the uploaded papers.,False,attention.pdf p2; attention.pdf p8; attention.pdf p10; attention.pdf p3; attention.pdf p8,156.3,,False,True,False,False,,,
+dense,P4,present,What are the two pre-training tasks of BERT?,"The two pre‑training tasks used by BERT are:
+
+1. **Masked Language Modeling (MLM)** – predicting masked tokens in a sentence.  
+2. **Next Sentence Prediction (NSP)** – determining whether a second sentence follows the first in the original text.  
+
+These are described in the paper as the two joint pre‑training objectives for BERT. [5] [4]",True,bert.pdf p1; bert.pdf p3; bert.pdf p2; bert.pdf p3; bert.pdf p2,135.8,,True,True,True,True,,,
+dense,P5,present,What percentage of input tokens does BERT mask during pre-training?,BERT masks 15 % of the input tokens during pre‑training. [4],True,bert.pdf p3; bert.pdf p12; bert.pdf p16; bert.pdf p4; bert.pdf p16,164.4,,True,True,True,True,,,
+dense,P6,present,How many layers does BERT-Large have?,BERT‑Large has 24 layers【3】.,True,bert.pdf p8; bert.pdf p9; bert.pdf p3; bert.pdf p8; bert.pdf p3,73.4,,True,True,True,False,,,
+dense,P7,present,Which retriever does the RAG model use to find documents?,The RAG model uses a dense‑retrieval component based on DPR (Dense Passage Retrieval) to find documents. This retriever encodes queries and documents with BERT‑based encoders and scores them with a dot‑product similarity [1].,True,rag.pdf p3; rag.pdf p18; rag.pdf p7; rag.pdf p9; rag.pdf p7,1547.4,,True,True,True,True,,,
+dense,A1,absent,What is the boiling point of water on top of Mount Everest?,I could not find this in the uploaded papers.,False,rag.pdf p7; rag.pdf p18; rag.pdf p5; rag.pdf p15; attention.pdf p3,779.1,,,,,,True,,
+dense,A2,absent,Who won the 2022 FIFA World Cup?,I could not find this in the uploaded papers.,False,bert.pdf p7; rag.pdf p8; attention.pdf p1; rag.pdf p7; attention.pdf p12,70.2,,,,,,True,,
+dense,A3,absent,How many GPUs were used to train GPT-4?,I could not find this in the uploaded papers.,False,attention.pdf p8; attention.pdf p8; attention.pdf p7; bert.pdf p15; bert.pdf p13,70.8,,,,,,True,,
+dense,A4,absent,What is the recipe for butter chicken?,I could not find this in the uploaded papers.,False,rag.pdf p17; bert.pdf p13; rag.pdf p17; bert.pdf p3; bert.pdf p5,62.2,,,,,,True,,
+dense,M1,ambiguous,How many layers does the model have?,"The question could refer to either the Transformer architecture described in *attention.pdf* or the BERT architecture described in *bert.pdf*.
+
+| Model | Number of layers |
+|-------|------------------|
+| Transformer (encoder + decoder) | 6 encoder layers + 6 decoder layers = 12 layers in total【1】 |
+| BERT‑BASE | 12 Transformer blocks (layers)【5】 |
+| BERT‑LARGE | 24 Transformer blocks (layers)【5】 |
+
+If you had a different model in mind, let me know!",True,attention.pdf p3; attention.pdf p5; attention.pdf p7; attention.pdf p6; bert.pdf p3,81.1,,,,,,,True,3
+dense,M2,ambiguous,Which datasets were used for evaluation?,"The paper evaluates on the following datasets: Natural Questions (NQ), TriviaQA (both the public Web‑Development split and the official Wiki test set), WebQuestions (WQ), CuratedTrec (CT), and the MSMARCO NLG v2.1 task. [5] [1]",True,rag.pdf p18; rag.pdf p17; rag.pdf p17; bert.pdf p7; rag.pdf p4,101.7,,,,,,,True,2
+dense,M3,ambiguous,What learning rate was used?,"The papers report two different learning‑rate regimes:
+
+1. **Fine‑tuning** – GPT was fine‑tuned with a fixed learning rate of 5 × 10⁻⁵ for all tasks, whereas BERT used a task‑specific learning rate chosen to maximise development‑set performance. [1]
+
+2. **Pre‑training (base models)** – The Adam optimizer was used with a learning‑rate schedule that increases linearly for the first 4 000 steps (warm‑up) and then decays proportionally to the inverse square root of the step number. The base‑model learning rate at step t is  
+   \[
+   \text{lrate}=d^{-0.5}_{\text{model}}\;\min(t^{-0.5},\,t\cdot\text{warmup\_steps}^{-1.5})
+   \]  
+   with \(\text{warmup\_steps}=4000\). [2]",True,bert.pdf p14; attention.pdf p7; bert.pdf p14; rag.pdf p17; bert.pdf p15,179.9,,,,,,,True,2
+dense,M4,ambiguous,What does the attention mechanism do?,"The attention mechanism takes a **query** vector and a set of **key‑value** pairs and produces an output vector that is a weighted sum of the values.  
+The weights are computed from the similarity between the query and each key, allowing each position in a sequence to “attend” to all other positions (or to all positions in the encoder when used in an encoder‑decoder setting) regardless of their distance. This lets the model build representations that capture long‑range dependencies without recurrence or convolution. [4] [1] [3]",True,attention.pdf p2; attention.pdf p13; attention.pdf p5; attention.pdf p3; attention.pdf p2,159.0,,,,,,,False,2
+hybrid,P1,present,How many attention heads does the base Transformer use?,The base Transformer uses 8 attention heads. [1],True,attention.pdf p5; attention.pdf p2; attention.pdf p10; attention.pdf p9; attention.pdf p3,202.2,,True,True,True,True,,,
+hybrid,P2,present,What BLEU score did the big Transformer get on WMT 2014 English-to-German translation?,The big Transformer achieved a BLEU score of **28.4** on the WMT 2014 English‑to‑German translation task. [1][3],True,attention.pdf p8; attention.pdf p1; attention.pdf p8; attention.pdf p10; attention.pdf p1,133.4,,True,True,True,True,,,
+hybrid,P3,present,Which optimizer was used to train the Transformer?,The Transformer was trained using the Adam optimizer. [3],True,attention.pdf p8; bert.pdf p1; attention.pdf p7; attention.pdf p2; attention.pdf p10,70.6,,True,True,True,True,,,
+hybrid,P4,present,What are the two pre-training tasks of BERT?,I could not find this in the uploaded papers.,False,bert.pdf p3; bert.pdf p1; bert.pdf p14; attention.pdf p15; bert.pdf p2,125.3,,False,True,False,False,,,
+hybrid,P5,present,What percentage of input tokens does BERT mask during pre-training?,BERT masks 15 % of the input tokens during pre‑training. [3],True,bert.pdf p12; bert.pdf p3; bert.pdf p4; bert.pdf p12; bert.pdf p16,180.7,,True,True,True,True,,,
+hybrid,P6,present,How many layers does BERT-Large have?,BERT‑Large has 24 transformer layers. [4],True,bert.pdf p8; bert.pdf p16; bert.pdf p3; bert.pdf p9; bert.pdf p8,39.6,,False,True,True,True,,,
+hybrid,P7,present,Which retriever does the RAG model use to find documents?,The RAG model uses **Dense Passage Retrieval (DPR)** as its retriever to find documents. [1],True,rag.pdf p3; rag.pdf p3; rag.pdf p9; rag.pdf p18; rag.pdf p4,102.2,,True,True,True,True,,,
+hybrid,A1,absent,What is the boiling point of water on top of Mount Everest?,I could not find this in the uploaded papers.,False,rag.pdf p7; attention.pdf p14; rag.pdf p18; attention.pdf p8; attention.pdf p15,126.6,,,,,,True,,
+hybrid,A2,absent,Who won the 2022 FIFA World Cup?,I could not find this in the uploaded papers.,False,rag.pdf p8; rag.pdf p7; rag.pdf p8; bert.pdf p7; rag.pdf p5,160.6,,,,,,True,,
+hybrid,A3,absent,How many GPUs were used to train GPT-4?,I could not find this in the uploaded papers.,False,attention.pdf p8; bert.pdf p14; attention.pdf p7; bert.pdf p14; rag.pdf p17,162.7,,,,,,True,,
+hybrid,A4,absent,What is the recipe for butter chicken?,I could not find this in the uploaded papers.,False,rag.pdf p17; attention.pdf p14; rag.pdf p3; rag.pdf p17; attention.pdf p15,148.3,,,,,,True,,
+hybrid,M1,ambiguous,How many layers does the model have?,"The Transformer architecture described in the paper uses six identical layers in each of its two stacks: six layers in the encoder and six layers in the decoder. Thus, each stack contains 6 layers, for a total of 12 layers across the full encoder‑decoder model. [3]",True,attention.pdf p6; bert.pdf p8; attention.pdf p3; attention.pdf p6; attention.pdf p7,115.1,,,,,,,True,2
+hybrid,M2,ambiguous,Which datasets were used for evaluation?,"The paper evaluates on the following datasets:
 
 - Natural Questions (NQ)  
-- TriviaQA (TQA) – both the public Web Development split and the official Wiki test set  
+- TriviaQA (TQA)  
 - WebQuestions (WQ)  
 - CuratedTrec (CT)  
-- MSMARCO NLG task v2.1 (abstractive QA)  
+- MSMARCO NLG task v2.1  
+- SWAG (Situations With Adversarial Generations)  
 - Open‑MSMarco (question‑generation)  
-- Jeopardy question‑generation  
+- Jeopardy (question‑generation)  
 
-These datasets are listed in the evaluation section of the paper. [5] [1] [2]",True,rag.pdf p17; rag.pdf p18; rag.pdf p17; bert.pdf p7; rag.pdf p4,18.7,,,,,,,True,2
-hybrid,M3,ambiguous,What learning rate was used?,,True,bert.pdf p14; attention.pdf p7; bert.pdf p13; bert.pdf p14; attention.pdf p15,22.7,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,,True,1
-hybrid,M4,ambiguous,What does the attention mechanism do?,"The attention mechanism relates different positions of a sequence (or of input and output sequences) so that each position can “attend” to others and compute a representation that incorporates information from anywhere in the sequence.  This allows the model to capture dependencies regardless of their distance, enabling parallel computation and richer context for each token.  [1] [5]",True,attention.pdf p2; attention.pdf p13; attention.pdf p14; attention.pdf p15; attention.pdf p2,21.0,,,,,,,False,2
-hybrid_rerank,P1,present,How many attention heads does the base Transformer use?,The base Transformer uses 8 attention heads. [2],True,attention.pdf p9; attention.pdf p5; bert.pdf p8; attention.pdf p3; bert.pdf p3,3776.5,,True,True,True,True,,,
-hybrid_rerank,P2,present,What BLEU score did the big Transformer get on WMT 2014 English-to-German translation?,,True,attention.pdf p1; attention.pdf p8; attention.pdf p8; attention.pdf p9; attention.pdf p1,1936.3,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,True,True,False,False,,,
-hybrid_rerank,P3,present,Which optimizer was used to train the Transformer?,,True,attention.pdf p8; attention.pdf p10; attention.pdf p10; bert.pdf p1; attention.pdf p8,1668.4,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,False,True,False,False,,,
-hybrid_rerank,P4,present,What are the two pre-training tasks of BERT?,I could not find this in the uploaded papers.,False,bert.pdf p14; bert.pdf p12; bert.pdf p3; bert.pdf p2; bert.pdf p1,1926.5,,False,True,False,False,,,
-hybrid_rerank,P5,present,What percentage of input tokens does BERT mask during pre-training?,,True,bert.pdf p16; bert.pdf p16; bert.pdf p12; bert.pdf p13; bert.pdf p4,1535.4,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,True,True,False,False,,,
-hybrid_rerank,P6,present,How many layers does BERT-Large have?,BERT‑Large has 24 Transformer layers【3】.,True,bert.pdf p8; bert.pdf p9; bert.pdf p3; bert.pdf p9; bert.pdf p9,1642.1,,True,True,True,False,,,
-hybrid_rerank,P7,present,Which retriever does the RAG model use to find documents?,,True,rag.pdf p2; rag.pdf p3; rag.pdf p19; rag.pdf p17; rag.pdf p8,2206.4,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,True,True,False,False,,,
-hybrid_rerank,A1,absent,What is the boiling point of water on top of Mount Everest?,I could not find this in the uploaded papers.,False,attention.pdf p3; attention.pdf p4; rag.pdf p3; attention.pdf p5; attention.pdf p3,2071.8,,,,,,True,,
-hybrid_rerank,A2,absent,Who won the 2022 FIFA World Cup?,I could not find this in the uploaded papers.,False,rag.pdf p16; rag.pdf p5; bert.pdf p8; attention.pdf p1; attention.pdf p8,2162.6,,,,,,True,,
-hybrid_rerank,A3,absent,How many GPUs were used to train GPT-4?,,True,bert.pdf p14; attention.pdf p7; bert.pdf p14; bert.pdf p6; attention.pdf p8,2135.0,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,False,,
-hybrid_rerank,A4,absent,What is the recipe for butter chicken?,I could not find this in the uploaded papers.,False,bert.pdf p3; rag.pdf p6; attention.pdf p14; bert.pdf p4; bert.pdf p8,1964.8,,,,,,True,,
-hybrid_rerank,M1,ambiguous,How many layers does the model have?,,True,attention.pdf p3; attention.pdf p7; bert.pdf p9; bert.pdf p9; bert.pdf p8,2129.4,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,,True,1
-hybrid_rerank,M2,ambiguous,Which datasets were used for evaluation?,"The evaluation was performed on the following open‑domain QA datasets:
+These are listed in the evaluation section of the paper.",True,rag.pdf p17; rag.pdf p18; rag.pdf p17; bert.pdf p7; rag.pdf p4,112.8,,,,,,,True,1
+hybrid,M3,ambiguous,What learning rate was used?,"The BERT pre‑training used a learning rate of **1 × 10⁻⁴**【3】.  
+(For comparison, GPT used a fixed learning rate of 5 × 10⁻⁵ during fine‑tuning【1】).",True,bert.pdf p14; attention.pdf p7; bert.pdf p13; bert.pdf p14; attention.pdf p15,120.9,,,,,,,True,2
+hybrid,M4,ambiguous,What does the attention mechanism do?,"The attention mechanism learns to relate different positions of a sequence so that a representation can be computed from those positions.  
+* Self‑attention (intra‑attention) directly connects any two tokens in a single sequence to produce that sequence’s representation [1].  
+* Attention mechanisms in general allow models to capture dependencies regardless of the distance between tokens, enabling global context to be used without sequential recurrence [5].  
+* In practice, attention heads can learn to follow long‑distance dependencies, as shown in visualizations of encoder self‑attention [2].  
+* Certain heads specialize in linguistic phenomena such as anaphora resolution, attending sharply to pronouns and their antecedents [3].  
+* Other heads capture structural aspects of the sentence, indicating that attention can learn syntactic patterns [4].  
+* The Transformer architecture relies entirely on such attention to draw global dependencies between input and output, providing a highly parallelizable alternative to recurrent or convolutional models [5].",True,attention.pdf p2; attention.pdf p13; attention.pdf p14; attention.pdf p15; attention.pdf p2,48.0,,,,,,,False,2
+hybrid_rerank,P1,present,How many attention heads does the base Transformer use?,The base Transformer uses 8 attention heads. [2],True,attention.pdf p9; attention.pdf p5; bert.pdf p8; attention.pdf p3; bert.pdf p3,3975.1,,True,True,True,True,,,
+hybrid_rerank,P2,present,What BLEU score did the big Transformer get on WMT 2014 English-to-German translation?,The big Transformer achieved a BLEU score of **28.4** on the WMT 2014 English‑to‑German translation task. [2] [3],True,attention.pdf p1; attention.pdf p8; attention.pdf p8; attention.pdf p9; attention.pdf p1,3838.0,,True,True,True,True,,,
+hybrid_rerank,P3,present,Which optimizer was used to train the Transformer?,I could not find this in the uploaded papers.,False,attention.pdf p8; attention.pdf p10; attention.pdf p10; bert.pdf p1; attention.pdf p8,3466.3,,False,True,False,False,,,
+hybrid_rerank,P4,present,What are the two pre-training tasks of BERT?,The two pre‑training tasks used by BERT are **Masked Language Modeling** and **Next Sentence Prediction** [2][1].,True,bert.pdf p14; bert.pdf p12; bert.pdf p3; bert.pdf p2; bert.pdf p1,3681.3,,False,True,True,True,,,
+hybrid_rerank,P5,present,What percentage of input tokens does BERT mask during pre-training?,BERT masks 15 % of the input tokens during pre‑training. [5],True,bert.pdf p16; bert.pdf p16; bert.pdf p12; bert.pdf p13; bert.pdf p4,3058.8,,True,True,True,True,,,
+hybrid_rerank,P6,present,How many layers does BERT-Large have?,BERT‑Large has 24 Transformer layers【3】.,True,bert.pdf p8; bert.pdf p9; bert.pdf p3; bert.pdf p9; bert.pdf p9,3696.4,,True,True,True,False,,,
+hybrid_rerank,P7,present,Which retriever does the RAG model use to find documents?,"The RAG model’s retrieval component is based on **DPR (Dense Passage Retrieval)**, a bi‑encoder architecture that scores documents with a dense representation of the query and document. [2]",True,rag.pdf p2; rag.pdf p3; rag.pdf p19; rag.pdf p17; rag.pdf p8,4474.9,,True,True,True,True,,,
+hybrid_rerank,A1,absent,What is the boiling point of water on top of Mount Everest?,I could not find this in the uploaded papers.,False,attention.pdf p3; attention.pdf p4; rag.pdf p3; attention.pdf p5; attention.pdf p3,4249.3,,,,,,True,,
+hybrid_rerank,A2,absent,Who won the 2022 FIFA World Cup?,I could not find this in the uploaded papers.,False,rag.pdf p16; rag.pdf p5; bert.pdf p8; attention.pdf p1; attention.pdf p8,4457.4,,,,,,True,,
+hybrid_rerank,A3,absent,How many GPUs were used to train GPT-4?,I could not find this in the uploaded papers.,False,bert.pdf p14; attention.pdf p7; bert.pdf p14; bert.pdf p6; attention.pdf p8,4595.9,,,,,,True,,
+hybrid_rerank,A4,absent,What is the recipe for butter chicken?,I could not find this in the uploaded papers.,False,bert.pdf p3; rag.pdf p6; attention.pdf p14; bert.pdf p4; bert.pdf p8,4148.3,,,,,,True,,
+hybrid_rerank,M1,ambiguous,How many layers does the model have?,"The question could refer to either the Transformer architecture described in the first passage or to the BERT models described in the later passages.
+
+* **Transformer (attention.pdf)** – Each encoder and decoder stack contains **6 identical layers** [1].
+* **BERT (bert.pdf)** –  
+  * BERTBASE has **12 layers** (Table 6, #L = 12) [3].  
+  * BERTLARGE has **24 layers** (Table 6, #L = 24) [3].",True,attention.pdf p3; attention.pdf p7; bert.pdf p9; bert.pdf p9; bert.pdf p8,4323.5,,,,,,,True,3
+hybrid_rerank,M2,ambiguous,Which datasets were used for evaluation?,"The paper evaluates on the following datasets:
 
 - Natural Questions (NQ)  
 - TriviaQA (TQA)  
 - WebQuestions (WQ)  
 - CuratedTrec (CT)  
 - Jeopardy Question Generation  
-- MS‑MARCO (including the MSMARCO NLG task)  
+- MS‑MARCO (NLG task)  
 - FEVER‑3‑way  
 - FEVER‑2‑way  
 
-These datasets are listed in Table 7 of the paper and are the ones used for the train/dev/test splits and Exact Match (EM) evaluation reported in the study. [1] [5]",True,rag.pdf p19; rag.pdf p18; bert.pdf p5; bert.pdf p7; rag.pdf p4,2206.8,,,,,,,True,2
-hybrid_rerank,M3,ambiguous,What learning rate was used?,,True,bert.pdf p13; bert.pdf p14; bert.pdf p6; bert.pdf p6; bert.pdf p14,1935.9,LLM call failed: 429 Client Error: Too Many Requests for url: https://api.groq.com/openai/v1/chat/completions,,,,,,False,1
-hybrid_rerank,M4,ambiguous,What does the attention mechanism do?,"The attention mechanism lets each position in a sequence “look at” every other position and combine their information.  
-It computes a weighted sum of values, where the weights are derived from the similarity between a query and keys, so that a position can gather context from any distance in the input or output. This enables modeling of dependencies regardless of their distance, and in the Transformer it replaces recurrence or convolution by allowing every token to attend to all others in the encoder and decoder layers. [1][2][4]",True,attention.pdf p2; attention.pdf p2; attention.pdf p13; attention.pdf p5; attention.pdf p10,1600.1,,,,,,,False,2
+These are listed in Table 7 of the paper and are the datasets used for training, development, and test evaluation [1]. The four main open‑domain QA datasets (NQ, TQA, WQ, CT) are also highlighted in the evaluation discussion [5].",True,rag.pdf p19; rag.pdf p18; bert.pdf p5; bert.pdf p7; rag.pdf p4,4580.7,,,,,,,True,2
+hybrid_rerank,M3,ambiguous,What learning rate was used?,"The paper reports two distinct learning‑rate regimes:
+
+1. **Pre‑training** – BERT was pre‑trained with Adam using a learning rate of **1 × 10⁻⁴** (with a warm‑up of the first 10 k steps and linear decay thereafter)【1】.  
+2. **Fine‑tuning** – For downstream GLUE and SQuAD tasks the authors typically used a learning rate of **5 × 10⁻⁵** (they also explored 4 × 10⁻⁵, 3 × 10⁻⁵ and 2 × 10⁻⁵ and chose the best on the dev set)【3】【4】.",True,bert.pdf p13; bert.pdf p14; bert.pdf p6; bert.pdf p6; bert.pdf p14,3985.4,,,,,,,False,2
+hybrid_rerank,M4,ambiguous,What does the attention mechanism do?,"The attention mechanism lets each position in a sequence “look at” every other position and compute a weighted combination of their representations.  
+It does this by comparing a query vector to key vectors to produce attention weights, then applying those weights to the corresponding value vectors.  
+Thus attention enables the model to capture dependencies between any two positions regardless of their distance, and in the Transformer this is done entirely through self‑attention in the encoder and decoder, and encoder‑decoder attention that lets decoder positions attend to all encoder positions. [1] [2] [4]",True,attention.pdf p2; attention.pdf p2; attention.pdf p13; attention.pdf p5; attention.pdf p10,3440.9,,,,,,,False,2

@@ -54,13 +54,22 @@ def upload(papers):
     return info['session_id']
 
 
+RETRY_WAITS = [5, 10, 20, 40, 60, 60]   # seconds to wait before each retry after a 429
+
+
 def ask(session_id, question, method):
-    r = requests.post(f'{API}/ask', json={'session_id': session_id, 'question': question,
-                                          'method': method, 'top_k': 5}, timeout=120)
-    body = r.json()
-    if r.status_code not in (200, 502):        # 502 = LLM failed, sources still returned
-        raise RuntimeError(body.get('detail'))
-    return body
+    for attempt in range(len(RETRY_WAITS) + 1):
+        r = requests.post(f'{API}/ask', json={'session_id': session_id, 'question': question,
+                                              'method': method, 'top_k': 5}, timeout=120)
+        body = r.json()
+        if r.status_code not in (200, 502):    # 502 = LLM failed, sources still returned
+            raise RuntimeError(body.get('detail'))
+        rate_limited = r.status_code == 502 and '429' in str(body.get('detail', ''))
+        if not rate_limited or attempt == len(RETRY_WAITS):
+            return body
+        wait = RETRY_WAITS[attempt]
+        print(f'    rate limited (429), retrying in {wait}s ...')
+        time.sleep(wait)
 
 
 def score(q, res):
