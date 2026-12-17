@@ -7,17 +7,30 @@ It holds no AI models. It only talks to the FastAPI backend through 2 calls:
 Think of it as the waiter: it takes the order and serves the dish; the backend is the kitchen.
 
 Run locally (backend must be running):   streamlit run frontend/app.py
+Online: deployed on Streamlit Community Cloud; API_URL (a secret) points to the backend on Render.
 """
 import os
 
 import requests
 import streamlit as st
 
-API_URL = os.getenv('API_URL', 'http://localhost:8000')
+
+
+def get_api_url():
+    """Backend address: environment variable, then Streamlit secret, then local default."""
+    if os.getenv('API_URL'):
+        return os.getenv('API_URL')
+    try:
+        return st.secrets['API_URL']
+    except Exception:
+        return 'http://localhost:8000'
+
+
+API_URL = get_api_url().rstrip('/')
 MAX_FILES, MAX_MB = 5, 20
 METHODS = {   # label shown to the user -> name the API expects
-    'Hybrid + Reranker (best)': 'hybrid_rerank',
-    'Hybrid (BM25 + Dense, RRF)': 'hybrid',
+    'Hybrid (BM25 + Dense, RRF), recommended': 'hybrid',
+    'Hybrid + Reranker': 'hybrid_rerank',
     'Dense (meaning search)': 'dense',
     'BM25 (keyword search)': 'bm25',
 }
@@ -26,30 +39,40 @@ st.set_page_config(page_title='Hybrid Search Research Assistant', page_icon='ðŸ”
 
 
 # ------------------------------------------------------------------ talking to the backend
-def backend_ok():
+def backend_status():
+    """None if the backend can't be reached, else its /health answer."""
     try:
-        return requests.get(f'{API_URL}/health', timeout=3).json().get('status') == 'ok'
+        r = requests.get(f'{API_URL}/health', timeout=10)
+        return r.json() if r.ok else None
     except Exception:
-        return False
+        return None
+
+
+def detail(r, fallback):
+    """Error message from the backend, even if it did not answer with JSON."""
+    try:
+        return r.json().get('detail', fallback)
+    except ValueError:
+        return f'{fallback} (status {r.status_code})'
 
 
 def call_upload(files):
     payload = [('files', (f.name, f.getvalue(), 'application/pdf')) for f in files]
     r = requests.post(f'{API_URL}/upload', files=payload, timeout=600)
     if r.status_code != 200:
-        raise RuntimeError(r.json().get('detail', 'Upload failed'))
+        raise RuntimeError(detail(r, 'Upload failed'))
     return r.json()
 
 
 def call_ask(session_id, question, method, top_k):
     r = requests.post(f'{API_URL}/ask', json={'session_id': session_id, 'question': question,
                                               'method': method, 'top_k': top_k}, timeout=180)
-    body = r.json()
     if r.status_code == 502:      # LLM failed, but sources came back
+        body = r.json()
         return body, body.get('detail')
     if r.status_code != 200:
-        raise RuntimeError(body.get('detail', 'Request failed'))
-    return body, None
+        raise RuntimeError(detail(r, 'Request failed'))
+    return r.json(), None
 
 
 def show_sources(sources):
@@ -59,15 +82,20 @@ def show_sources(sources):
 
 
 # ------------------------------------------------------------------ sidebar
+status = backend_status()
+if status and not status.get('reranker', True):
+    METHODS.pop('Hybrid + Reranker')    # switched off on the free server to save memory
+
 with st.sidebar:
     st.header('Settings')
     method_label = st.radio('Retrieval method', list(METHODS))
     top_k = st.slider('Passages given to the AI', 3, 8, 5)
     st.divider()
-    if backend_ok():
+    if status:
         st.success('Backend: online')
     else:
-        st.error('Backend: offline or still starting (models take ~1 min to load). Refresh in a moment.')
+        st.error('Backend: waking up or offline. The free server sleeps when unused and takes about '
+                 '1 minute to start. Refresh in a minute.')
     st.caption('How it works: your PDFs are split into page-level passages. BM25 finds passages with the '
                'same words, dense search finds passages with the same meaning, RRF merges both lists and a '
                'reranker re-reads the best ones. The AI then answers only from those passages, with citations.')
