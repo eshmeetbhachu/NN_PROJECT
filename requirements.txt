@@ -1,9 +1,4 @@
-# Install CPU-only PyTorch FIRST (much smaller than the GPU build):
-#   pip install torch --index-url https://download.pytorch.org/whl/cpu
-# then:
-#   pip install -r requirements.txt
-
-# backend
+# Backend (FastAPI) - this is what Render installs
 fastapi
 uvicorn
 python-multipart
@@ -12,12 +7,12 @@ pymupdf
 bm25s
 PyStemmer
 faiss-cpu
-sentence-transformers
+fastembed
 numpy
 requests
 
-# frontend
-streamlit
-
-# evaluation
+# Evaluation script (eval/eval_answers.py)
 pandas
+
+# The frontend has its own list: frontend/requirements.txt
+# To run everything locally:  pip install -r requirements.txt -r frontend/requirements.txt

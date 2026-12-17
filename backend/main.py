@@ -21,7 +21,7 @@ from pydantic import BaseModel
 load_dotenv()   # reads GROQ_API_KEY, GROQ_MODEL, RRF_K from a local .env file (never committed)
 
 from .ingest import extract_chunks                       # noqa: E402
-from .retrieval import METHODS, SearchIndex, load_models  # noqa: E402
+from .retrieval import METHODS, RERANKER_ON, SearchIndex, load_models  # noqa: E402
 from .llm import LLMError, answer                         # noqa: E402
 
 MAX_FILES = 5
@@ -44,13 +44,13 @@ app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_methods=['*'], all
 class AskRequest(BaseModel):
     session_id: str
     question: str
-    method: str = 'hybrid_rerank'
+    method: str = 'hybrid'
     top_k: int = 5
 
 
 @app.get('/health')
 def health():
-    return {'status': 'ok'}
+    return {'status': 'ok', 'reranker': RERANKER_ON}
 
 
 @app.post('/upload')
@@ -98,7 +98,10 @@ def ask(req: AskRequest):
 
     index = SESSIONS[req.session_id]
     t = time.perf_counter()
-    hits = index.search(question, req.method, req.top_k)
+    try:
+        hits = index.search(question, req.method, req.top_k)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
     retrieval_ms = round(1000 * (time.perf_counter() - t), 1)
 
     sources = [{'n': n, 'file': index.chunks[i]['file'], 'page': index.chunks[i]['page'],

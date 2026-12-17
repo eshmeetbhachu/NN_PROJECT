@@ -36,7 +36,7 @@ def answer(question, passages):
         resp = requests.post(
             GROQ_URL,
             headers={'Authorization': f'Bearer {api_key}'},
-            json={'model': os.getenv('GROQ_MODEL', 'llama-3.3-70b-versatile'),
+            json={'model': os.getenv('GROQ_MODEL', 'openai/gpt-oss-120b'),
                   'temperature': 0.2,
                   'messages': [{'role': 'system', 'content': SYSTEM_PROMPT},
                                {'role': 'user', 'content': f'Passages:\n{context}\n\nQuestion: {question}'}]},

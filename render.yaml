@@ -1,0 +1,21 @@
+# Render Blueprint: deploys the FastAPI backend on Render's free plan.
+# Render reads this file when you choose New -> Blueprint and pick this repo.
+services:
+  - type: web
+    name: p18-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python -m backend.retrieval
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GROQ_API_KEY
+        sync: false            # you paste the key in the Render dashboard; never in GitHub
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: RRF_K
+        value: "5"
+      - key: ENABLE_RERANKER
+        value: "0"             # off on the free 512 MB server (it also did not improve accuracy)

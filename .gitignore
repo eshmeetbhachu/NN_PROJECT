@@ -17,3 +17,6 @@ eval/papers/
 # OS
 .DS_Store
 Thumbs.db
+
+# downloaded AI models
+models_cache/
