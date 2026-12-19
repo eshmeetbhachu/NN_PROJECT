@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid Search Research Assistant</title>
+<meta name="description" content="Ask questions about research papers and get answers that cite the exact page. Hybrid keyword + meaning search with grounded answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EEF1F4;      /* cool reading-room paper */
+    --sheet: #FFFFFF;      /* the page you work on */
+    --ink: #14213D;        /* deep navy ink */
+    --ink-soft: #4A5670;   /* secondary text */
+    --rule: #CDD4DE;       /* hairlines */
+    --mark: #F5D547;       /* highlighter: the one bold thing */
+    --mark-soft: #FBEDA6;
+    --keyword: #2E6F73;    /* BM25 */
+    --meaning: #6A4C93;    /* dense */
+    --alert: #A3361F;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans: 'Public Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
+  a { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- header ---------- */
+  header.top { border-bottom: 1px solid var(--rule); background: var(--paper); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .brand { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; }
+  .status { display: flex; align-items: center; gap: 8px; font-size: .875rem; color: var(--ink-soft); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rule); flex: none; }
+  .status[data-state="online"] .dot { background: #3B8C5A; }
+  .status[data-state="waking"] .dot { background: var(--mark); animation: pulse 1.4s ease-in-out infinite; }
+  .status[data-state="offline"] .dot { background: var(--alert); }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  /* ---------- intro ---------- */
+  .intro { padding: 48px 0 28px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+  .intro h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0; max-width: 16ch; }
+  .intro h1 mark { background: linear-gradient(transparent 58%, var(--mark) 58%); color: inherit; padding: 0 .05em; }
+  .intro p { margin: 0; color: var(--ink-soft); max-width: 46ch; font-size: 1.02rem; }
+
+  /* ---------- workbench ---------- */
+  .bench { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; margin-bottom: 64px; min-height: 560px; }
+  .controls { border-right: 1px solid var(--rule); padding: 24px; display: flex; flex-direction: column; gap: 26px; }
+  .step h2 { font-size: .95rem; font-weight: 600; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+  .step h2 .n { font-family: var(--serif); font-weight: 600; color: var(--ink-soft); }
+  .drop { display: block; position: relative; border: 1.5px dashed var(--rule); border-radius: 4px; padding: 18px 14px; text-align: center; color: var(--ink-soft); font-size: .9rem; cursor: pointer; transition: background .15s, border-color .15s; }
+  .drop:hover, .drop.over { border-color: var(--ink); background: var(--paper); color: var(--ink); }
+  .drop strong { color: var(--ink); }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .files { list-style: none; margin: 10px 0 0; padding: 0; font-size: .85rem; }
+  .files li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--paper); }
+  .files li span:last-child { color: var(--ink-soft); white-space: nowrap; }
+  button { font: inherit; cursor: pointer; }
+  .btn { width: 100%; border: 0; border-radius: 4px; background: var(--ink); color: #fff; font-weight: 600; padding: 11px 14px; margin-top: 12px; }
+  .btn:disabled { background: var(--rule); color: var(--ink-soft); cursor: not-allowed; }
+  .note { font-size: .82rem; color: var(--ink-soft); margin: 8px 0 0; }
+  .note.ok { color: #2F6B47; }
+  .note.err { color: var(--alert); }
+
+  textarea { width: 100%; min-height: 92px; resize: vertical; border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; font: 1rem/1.45 var(--serif); color: var(--ink); background: var(--sheet); }
+  textarea:focus { outline: none; border-color: var(--ink); }
+
+  fieldset { border: 0; padding: 0; margin: 14px 0 0; }
+  legend { font-size: .82rem; color: var(--ink-soft); margin-bottom: 6px; padding: 0; }
+  .methods { display: grid; gap: 6px; }
+  .method { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; font-size: .88rem; padding: 7px 9px; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; }
+  .method input { margin: 4px 0 0; accent-color: var(--ink); }
+  .method small { display: block; color: var(--ink-soft); font-size: .78rem; }
+  .method:has(input:checked) { border-color: var(--ink); background: var(--paper); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: .85rem; color: var(--ink-soft); }
+  select { font: inherit; color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; padding: 4px 6px; background: var(--sheet); }
+  label.check { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: .85rem; color: var(--ink-soft); cursor: pointer; }
+  label.check input { accent-color: var(--ink); }
+
+  /* ---------- reading pane ---------- */
+  .reading { padding: 28px 32px 36px; min-width: 0; }
+  .empty { height: 100%; display: grid; place-content: center; text-align: center; color: var(--ink-soft); max-width: 44ch; margin: 0 auto; }
+  .empty p { font-family: var(--serif); font-size: 1.15rem; color: var(--ink); margin: 0 0 6px; }
+  .q { font-family: var(--serif); font-style: italic; color: var(--ink-soft); font-size: 1.05rem; margin: 0 0 14px; }
+  .answer { font-family: var(--serif); font-size: 1.22rem; line-height: 1.6; margin: 0; max-width: 62ch; }
+  .answer p { margin: 0 0 .8em; }
+  .cite { font: 600 .72rem/1 var(--sans); vertical-align: .45em; background: var(--mark-soft); border: 0; border-radius: 3px; padding: 3px 5px; margin: 0 1px; color: var(--ink); }
+  .cite:hover, .cite[aria-pressed="true"] { background: var(--mark); }
+  .notfound { border-left: 4px solid var(--mark); padding: 8px 0 8px 14px; font-family: var(--serif); font-size: 1.15rem; }
+  .warn { border-left: 4px solid var(--alert); padding: 8px 0 8px 14px; color: var(--alert); font-size: .92rem; margin-bottom: 14px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .8rem; color: var(--ink-soft); margin: 14px 0 26px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  h3.sources-h { font-size: .95rem; font-weight: 600; margin: 0 0 10px; }
+  .sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .src { border: 1px solid var(--rule); border-radius: 4px; padding: 12px 14px; transition: background .35s, border-color .35s; }
+  .src.hl { background: var(--mark-soft); border-color: var(--mark); }
+  .src header { display: flex; justify-content: space-between; gap: 12px; font-size: .82rem; color: var(--ink-soft); margin-bottom: 6px; }
+  .src header b { color: var(--ink); }
+  .src .txt { font-family: var(--serif); font-size: .96rem; line-height: 1.55; margin: 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .src.open .txt { -webkit-line-clamp: unset; }
+  .src .more { background: none; border: 0; padding: 0; margin-top: 6px; font-size: .8rem; color: var(--ink-soft); text-decoration: underline; }
+
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 30px; }
+  .compare h3 { grid-column: 1 / -1; font-size: .95rem; margin: 0; }
+  .col { border-top: 3px solid var(--ink); padding-top: 8px; font-size: .84rem; }
+  .col[data-m="bm25"] { border-color: var(--keyword); }
+  .col[data-m="dense"] { border-color: var(--meaning); }
+  .col h4 { margin: 0 0 6px; font-size: .88rem; }
+  .col ol { margin: 0; padding-left: 18px; color: var(--ink-soft); }
+  .col li { margin-bottom: 6px; }
+  .col li b { color: var(--ink); font-weight: 600; }
+
+  .busy { color: var(--ink-soft); font-size: .95rem; display: flex; gap: 10px; align-items: center; }
+  .spin { width: 16px; height: 16px; border: 2px solid var(--rule); border-top-color: var(--ink); border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- how + results ---------- */
+  section.band { border-top: 1px solid var(--rule); padding: 48px 0; }
+  section.band h2 { font-family: var(--serif); font-weight: 600; font-size: 1.7rem; letter-spacing: -0.01em; margin: 0 0 8px; }
+  section.band > .wrap > p.lede { color: var(--ink-soft); max-width: 62ch; margin: 0 0 28px; }
+  .pipeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+  .pipeline li { padding: 14px 18px 0 0; }
+  .pipeline li b { display: block; font-family: var(--serif); font-size: 1.1rem; margin-bottom: 4px; }
+  .pipeline li span { color: var(--ink-soft); font-size: .92rem; }
+  .pipeline li i { font-style: normal; font-family: var(--serif); color: var(--ink-soft); font-size: .9rem; }
+
+  .results { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .bars { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+  .bar { display: grid; grid-template-columns: 210px 1fr 56px; gap: 12px; align-items: center; font-size: .88rem; }
+  .bar .track { height: 14px; background: var(--paper); border-radius: 2px; overflow: hidden; }
+  .bar .track { display: block; }
+  .bar .fill { display: block; height: 100%; background: var(--ink-soft); }
+  .bar.win .fill { background: var(--ink); }
+  .bar.win { font-weight: 600; }
+  .bar .v { text-align: right; font-variant-numeric: tabular-nums; }
+  .axis { font-size: .78rem; color: var(--ink-soft); margin-top: 10px; }
+  .findings { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+  .findings li { border-left: 3px solid var(--rule); padding-left: 14px; }
+  .findings li b { display: block; margin-bottom: 2px; }
+  .findings li span { color: var(--ink-soft); font-size: .93rem; }
+
+  footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; font-size: .88rem; color: var(--ink-soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (max-width: 900px) {
+    .intro { grid-template-columns: 1fr; gap: 16px; padding-top: 32px; }
+    .bench { grid-template-columns: 1fr; }
+    .controls { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .pipeline { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+    .results { grid-template-columns: 1fr; }
+    .bar { grid-template-columns: 140px 1fr 48px; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px; }
+    .reading { padding: 22px 18px 28px; }
+    .pipeline { grid-template-columns: 1fr; }
+    .bar { grid-template-columns: 1fr 48px; }
+    .bar .track { grid-column: 1 / -1; grid-row: 2; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Hybrid Search Research Assistant</div>
+    <div class="status" id="status" data-state="checking" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span><span id="status-text">Checking the server…</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="intro">
+      <h1>Ask your papers a question. Get an answer you can <mark>check</mark>.</h1>
+      <p>Upload research papers and ask anything. The assistant finds the right passages with keyword and meaning search combined, then answers only from them, citing the file and page for every claim. If the papers don't say, it tells you.</p>
+    </section>
+
+    <section class="bench" aria-label="Try it">
+      <div class="controls">
+        <div class="step">
+          <h2><span class="n">1</span> Add papers</h2>
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept="application/pdf,.pdf" multiple>
+            <strong>Choose PDFs</strong> or drop them here<br>
+            <span style="font-size:.8rem">Up to 5 files, 20 MB each. Text PDFs, not scans.</span>
+          </label>
+          <ul class="files" id="files"></ul>
+          <button class="btn" id="index" disabled>Read papers</button>
+          <p class="note" id="index-note"></p>
+        </div>
+
+        <div class="step">
+          <h2><span class="n">2</span> Ask</h2>
+          <form id="ask-form">
+            <label for="q" class="sr" style="position:absolute;left:-9999px">Your question</label>
+            <textarea id="q" placeholder="e.g. Which optimizer was used for training?" disabled></textarea>
+            <fieldset>
+              <legend>Search method</legend>
+              <div class="methods" id="methods">
+                <label class="method"><input type="radio" name="m" value="hybrid" checked><span>Hybrid<small>Keywords and meaning together. Best in our tests.</small></span></label>
+                <label class="method"><input type="radio" name="m" value="dense"><span>Meaning only<small>Finds paraphrases and synonyms.</small></span></label>
+                <label class="method"><input type="radio" name="m" value="bm25"><span>Keywords only<small>Exact terms, names and numbers.</small></span></label>
+                <label class="method" id="m-rerank" hidden><input type="radio" name="m" value="hybrid_rerank"><span>Hybrid + reranker<small>Re-reads the top 50. Slower.</small></span></label>
+              </div>
+            </fieldset>
+            <div class="row"><label for="k">Passages given to the AI</label>
+              <select id="k"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select></div>
+            <label class="check"><input type="checkbox" id="compare"> Also compare the search methods</label>
+            <button class="btn" id="ask" type="submit" disabled>Ask</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="reading" id="reading" aria-live="polite">
+        <div class="empty">
+          <p>Your answer will appear here, with every claim linked to its page.</p>
+          Start by adding one or more papers.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="band" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How it works</h2>
+      <p class="lede">A retrieval-augmented pipeline. The search is the part that decides whether the right evidence reaches the AI, so it is the part we measured most.</p>
+      <ol class="pipeline">
+        <li><b>Read</b><span>Each page is split into 200-word passages that keep their file name and page number.</span></li>
+        <li><b>Index</b><span>Two indexes: BM25 for exact words, and bge-small vectors in FAISS for meaning.</span></li>
+        <li><b>Search</b><span>Both return their best 50; Reciprocal Rank Fusion merges them, rewarding passages both agree on.</span></li>
+        <li><b>Answer</b><span>The top passages go to an LLM that may only use them, must cite them, or must say it could not find the answer.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="res-h">
+    <div class="wrap">
+      <h2 id="res-h">What the experiments showed</h2>
+      <p class="lede">Tested on SciFact (5,183 scientific abstracts, 300 test claims). Settings were tuned on 809 separate training claims. Score: nDCG@10, from 0 to 1, higher means the right paper ranks nearer the top.</p>
+      <div class="results">
+        <div>
+          <ul class="bars" id="bars"></ul>
+          <p class="axis">nDCG@10 on SciFact test. Our own method: adaptive hybrid.</p>
+        </div>
+        <ul class="findings">
+          <li><b>Combining beats either alone.</b><span>Keyword and meaning search fail on different claims, so the hybrid wins.</span></li>
+          <li><b>Rerankers didn't help here.</b><span>Trained on web search, they lowered accuracy on scientific claims and were 7 to 27 times slower.</span></li>
+          <li><b>Room left to grab.</b><span>Picking the best keyword/meaning balance per question would reach 0.792. Our adaptive model matched the fixed setting but not that ceiling yet.</span></li>
+          <li><b>It doesn't make things up.</b><span>On questions the papers can't answer, the app said so every time, with every search method.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Built by Eshmeet Singh Bhachu and Angad Devgan. FastAPI backend, BM25 + bge-small + FAISS, Groq LLM.</span>
+    <a href="https://github.com/eshmeetbhachu/NN_PROJECT">Source code on GitHub</a>
+  </div>
+</footer>
+
+<script>
+const API = (new URLSearchParams(location.search).get('api') || 'https://p18-backend.onrender.com').replace(/\/$/, '');
+const MAX_FILES = 5, MAX_MB = 20;
+const LABELS = { hybrid: 'Hybrid', dense: 'Meaning only', bm25: 'Keywords only', hybrid_rerank: 'Hybrid + reranker' };
+const $ = (id) => document.getElementById(id);
+let sessionId = null, online = false, chosen = [];
+
+/* ---------- results chart (real numbers from our experiments) ---------- */
+const RESULTS = [
+  ['Keywords only (BM25)', 0.686], ['Meaning only (bge-small)', 0.713], ['Hybrid + reranker', 0.726],
+  ['Hybrid (RRF)', 0.726], ['Adaptive hybrid (ours)', 0.733], ['Hybrid (weighted)', 0.735, true]];
+$('bars').innerHTML = RESULTS.map(([n, v, win]) =>
+  `<li class="bar${win ? ' win' : ''}"><span>${n}</span><span class="track"><span class="fill" style="width:${((v - 0.6) / 0.15 * 100).toFixed(1)}%"></span></span><span class="v">${v.toFixed(3)}</span></li>`).join('');
+
+/* ---------- server status (free hosting sleeps) ---------- */
+function setStatus(state, text) { $('status').dataset.state = state; $('status-text').textContent = text; }
+async function checkHealth() {
+  const started = Date.now();
+  setStatus('checking', 'Checking the server…');
+  while (Date.now() - started < 150000) {
+    try {
+      const r = await fetch(API + '/health', { cache: 'no-store' });
+      if (r.ok) {
+        const h = await r.json();
+        online = true; setStatus('online', 'Server ready');
+        $('m-rerank').hidden = !h.reranker;
+        refreshButtons(); return;
+      }
+    } catch (e) { /* still asleep */ }
+    setStatus('waking', 'Waking the server, about a minute on free hosting…');
+    await new Promise((res) => setTimeout(res, 5000));
+  }
+  setStatus('offline', 'Server not responding. Refresh to try again.');
+}
+
+/* ---------- files ---------- */
+const fmt = (b) => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+function setFiles(list) {
+  chosen = [...list].filter((f) => f.name.toLowerCase().endsWith('.pdf'));
+  $('files').innerHTML = chosen.map((f) => `<li><span>${esc(f.name)}</span><span>${fmt(f.size)}</span></li>`).join('');
+  const note = $('index-note'); note.className = 'note'; note.textContent = '';
+  if (list.length && !chosen.length) { note.className = 'note err'; note.textContent = 'Only PDF files can be read.'; }
+  else if (chosen.length > MAX_FILES) { note.className = 'note err'; note.textContent = `Choose at most ${MAX_FILES} PDFs.`; }
+  else if (chosen.some((f) => f.size > MAX_MB * 1048576)) { note.className = 'note err'; note.textContent = `Each file must be under ${MAX_MB} MB.`; }
+  refreshButtons();
+}
+function filesOk() { return chosen.length > 0 && chosen.length <= MAX_FILES && !chosen.some((f) => f.size > MAX_MB * 1048576); }
+function refreshButtons() {
+  $('index').disabled = !(online && filesOk());
+  $('q').disabled = !sessionId; $('ask').disabled = !(online && sessionId);
+}
+$('file').addEventListener('change', (e) => setFiles(e.target.files));
+const drop = $('drop');
+['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (e) => setFiles(e.dataTransfer.files));
+
+async function errorText(r, fallback) {
+  try { const b = await r.json(); return b.detail || fallback; } catch { return `${fallback} (status ${r.status})`; }
+}
+
+$('index').addEventListener('click', async () => {
+  const note = $('index-note'), btn = $('index');
+  btn.disabled = true; btn.textContent = 'Reading papers…';
+  note.className = 'note'; note.textContent = 'Splitting pages into passages and building the search index.';
+  const fd = new FormData(); chosen.forEach((f) => fd.append('files', f));
+  try {
+    const r = await fetch(API + '/upload', { method: 'POST', body: fd });
+    if (!r.ok) throw new Error(await errorText(r, 'Could not read the papers'));
+    const info = await r.json();
+    sessionId = info.session_id;
+    note.className = 'note ok';
+    note.textContent = `Ready: ${info.files.length} paper${info.files.length > 1 ? 's' : ''}, ${info.n_chunks} passages, indexed in ${info.index_seconds} s.`;
+    $('reading').innerHTML = `<div class="empty"><p>Papers are ready.</p>Now ask a question.</div>`;
+    $('q').focus();
+  } catch (e) {
+    note.className = 'note err'; note.textContent = e.message === 'Failed to fetch' ? 'Could not reach the server. Check your connection and try again.' : e.message;
+  } finally { btn.textContent = 'Read papers'; refreshButtons(); }
+});
+
+/* ---------- asking ---------- */
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function renderAnswer(text, n) {
+  // escape, then light markdown: **bold**, paragraphs, and [1] / [1, 2] citations as buttons
+  let h = esc(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  h = h.replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, (m, nums) => nums.split(',').map((x) => x.trim())
+    .map((x) => +x >= 1 && +x <= n ? `<button type="button" class="cite" data-n="${x}" aria-pressed="false" aria-label="Show source ${x}">${x}</button>` : `[${x}]`).join(''));
+  return h.split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+}
+function sourceCards(sources) {
+  return sources.map((s) => `<li class="src" id="src-${s.n}">
+      <header><span><b>[${s.n}]</b> ${esc(s.file)}, page ${s.page}</span><span>score ${Number(s.score).toFixed(3)}</span></header>
+      <p class="txt">${esc(s.text)}</p>${s.text.length > 320 ? '<button type="button" class="more">Show full passage</button>' : ''}</li>`).join('');
+}
+async function ask(question, method, k) {
+  const r = await fetch(API + '/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ session_id: sessionId, question, method, top_k: k }) });
+  if (r.status === 502) { const b = await r.json(); return { res: b, llmError: b.detail }; }
+  if (!r.ok) {
+    const msg = await errorText(r, 'The question could not be answered');
+    if (r.status === 404) { sessionId = null; refreshButtons(); }
+    throw new Error(msg);
+  }
+  return { res: await r.json(), llmError: null };
+}
+
+$('ask-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const question = $('q').value.trim();
+  const out = $('reading');
+  if (!question) { $('q').focus(); return; }
+  const method = document.querySelector('input[name="m"]:checked').value;
+  const k = +$('k').value;
+  $('ask').disabled = true;
+  out.innerHTML = `<p class="q">${esc(question)}</p><div class="busy"><span class="spin" aria-hidden="true"></span>Searching the papers and writing the answer…</div>`;
+  try {
+    const { res, llmError } = await ask(question, method, k);
+    let body;
+    if (llmError) body = `<div class="warn">The answer could not be written: ${esc(llmError)} The passages it found are below.</div>`;
+    else if (!res.found) body = `<div class="notfound">${esc(res.answer)}</div><p class="note">The closest passages are below.</p>`;
+    else body = `<div class="answer">${renderAnswer(res.answer, res.sources.length)}</div>`;
+    out.innerHTML = `<p class="q">${esc(question)}</p>${body}
+      <div class="meta"><span>Method <b>${LABELS[res.method] || res.method}</b></span><span>Search <b>${Math.round(res.retrieval_ms)} ms</b></span><span>Answer <b>${Math.round(res.llm_ms)} ms</b></span></div>
+      <h3 class="sources-h">Sources</h3><ol class="sources">${sourceCards(res.sources)}</ol><div id="cmp"></div>`;
+    if ($('compare').checked) compareMethods(question);
+  } catch (err) {
+    out.innerHTML = `<p class="q">${esc(question)}</p><div class="warn">${esc(err.message === 'Failed to fetch' ? 'Could not reach the server. Check your connection and try again.' : err.message)}</div>`;
+  } finally { refreshButtons(); }
+});
+
+async function compareMethods(question) {
+  const box = $('cmp');
+  const methods = ['hybrid', 'dense', 'bm25'].concat($('m-rerank').hidden ? [] : ['hybrid_rerank']);
+  box.innerHTML = `<div class="compare"><h3>The same question, searched each way</h3>${methods.map((m) =>
+    `<div class="col" data-m="${m}" id="c-${m}"><h4>${LABELS[m]}</h4><div class="busy"><span class="spin"></span></div></div>`).join('')}</div>`;
+  for (const m of methods) {
+    const col = $('c-' + m);
+    try {
+      const { res } = await ask(question, m, 3);
+      col.innerHTML = `<h4>${LABELS[m]} <span style="font-weight:400;color:var(--ink-soft)">${Math.round(res.retrieval_ms)} ms</span></h4><ol>${
+        res.sources.map((s) => `<li><b>${esc(s.file)}, p. ${s.page}</b><br>${esc(s.text.slice(0, 120))}…</li>`).join('')}</ol>`;
+    } catch (err) { col.innerHTML = `<h4>${LABELS[m]}</h4><p class="note err">${esc(err.message)}</p>`; }
+  }
+}
+
+/* citation click: highlight + scroll to its source; "show full passage" toggles */
+$('reading').addEventListener('click', (e) => {
+  const c = e.target.closest('.cite');
+  if (c) {
+    document.querySelectorAll('.cite').forEach((b) => b.setAttribute('aria-pressed', b === c ? 'true' : 'false'));
+    document.querySelectorAll('.src').forEach((s) => s.classList.remove('hl'));
+    const card = $('src-' + c.dataset.n);
+    if (card) { card.classList.add('hl'); card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); }
+  }
+  const more = e.target.closest('.more');
+  if (more) { const card = more.closest('.src'); card.classList.toggle('open'); more.textContent = card.classList.contains('open') ? 'Show less' : 'Show full passage'; }
+});
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('ask-form').requestSubmit(); });
+
+checkHealth();
+</script>
+</body>
+</html>
